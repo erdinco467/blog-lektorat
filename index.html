@@ -111,6 +111,20 @@ button:disabled{opacity:.4;cursor:not-allowed}
 
 .help{background:#eef4fb;border:1px dashed #9fb8de;border-radius:10px;padding:8px 12px;margin:0 0 12px;font-size:.92rem}
 .help b{font-family:"Fredoka",sans-serif}
+.tip{background:#fff6d6;border:2px solid #e7b416;border-radius:12px;margin:0 0 12px;box-shadow:0 2px 0 #e7b41655}
+.tip summary{list-style:none;cursor:pointer;padding:10px 14px;font-family:"Fredoka",sans-serif;font-weight:700;font-size:1.05rem;color:#6b4e00;display:flex;align-items:center;gap:8px;user-select:none}
+.tip summary::-webkit-details-marker{display:none}
+.tip summary .arr{margin-left:auto;font-size:.85rem;background:#e7b416;color:#fff;border-radius:999px;padding:3px 10px}
+.tip .hide{display:none}
+.tip[open] .show{display:none}
+.tip[open] .hide{display:inline}
+.tip .help{margin:0 10px 10px;background:#fffdf3;border-style:solid;border-color:#f0d98a}
+.stop{background:#fdecec;border:2px solid var(--red);border-radius:12px;padding:12px 14px;margin:10px 0 4px;font-size:1.02rem}
+.stop b{font-family:"Fredoka",sans-serif;font-size:1.25rem;color:var(--red);display:block;margin-bottom:2px}
+.shot{border:3px dashed var(--ok);border-radius:14px;padding:10px 12px;margin:10px 0;background:#f6fbf7}
+.shot .who{text-align:center;font-family:"Fredoka",sans-serif;font-size:1.15rem;font-weight:700;margin-top:6px}
+.shot .code{margin:6px 0 8px}
+.keys{font-size:.85rem;color:#4a5a62;margin:6px 0 0}
 .hint{margin-top:12px;padding:12px;border-radius:12px;background:#fbf0d2;border-left:4px solid var(--warn);display:none}
 .hint.show{display:block}
 .okmsg{margin-top:12px;padding:12px;border-radius:12px;background:#e3f3e8;border-left:4px solid var(--ok);display:none}
@@ -140,13 +154,10 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .post .head{font-family:"Fredoka",sans-serif;font-weight:700;font-size:1.25rem;margin:10px 0 8px;line-height:1.2}
 .post ul{margin:0;padding-left:0;list-style:none;display:grid;gap:7px}
 .post li{font-size:.95rem}
-.teach{background:#eef3fb;border:1px solid #c9d8f2;border-radius:12px;padding:14px;margin:0 0 14px}
-.teach ol{margin:6px 0 10px;padding-left:20px}
 .kartei{background:#fffaf0;border:1px solid #ecd9a8;border-radius:12px;padding:12px 14px;margin:0 0 14px}
 .kartei ul{margin:6px 0 0;padding-left:20px}
 .kartei li{margin-bottom:4px;font-size:.95rem}
 .sprint{background:#fff4e0;border:2px dashed #d99a2b;border-radius:12px;padding:14px;margin:0 0 14px}
-.timer{font-family:"Fredoka",sans-serif;font-weight:700}
 .todo{padding-left:22px;margin:14px 0}
 .todo li{margin:0 0 14px}
 .todo input,.todo button{display:block;margin-top:6px;width:100%}
@@ -230,30 +241,22 @@ table.res td:last-child{text-align:right;font-weight:700}
   <!-- Result -->
   <section class="card hidden" id="resultScreen">
     <h1>Mias Blog ist online – ohne Fehler!</h1>
-    <div class="post" id="post"></div>
-    <div class="teach">
-      <b>🗣️ Erklär es jemandem (60 Sekunden)</b>
-      <p class="small" style="margin:4px 0 0">Dreh dich zu deinem Nachbarn oder erklär es laut dir selbst. Wer etwas erklären kann, hat es wirklich verstanden.</p>
-      <ol>
-        <li>Wie hilft mir das <span class="k pS">Stammprinzip</span> bei <i>Wald</i> oder <i>kälter</i>?</li>
-        <li>Wie entscheide ich mit der Ersatzprobe zwischen <i>das</i> und <i>dass</i>?</li>
-        <li>An welchen Nomensignalen erkenne ich eine Nominalisierung, zum Beispiel <i>beim Joggen</i>?</li>
-      </ol>
-      <button class="ghost" id="timerBtn">60 Sekunden starten</button> <span class="timer" id="timer"></span>
-    </div>
-    <div class="kartei" id="kartei"></div>
-    <p><b>Aber noch nicht schließen!</b> Schicke jetzt dein Ergebnis an deine Lehrkraft.</p>
-    <table class="res" id="resTable"></table>
+    <div class="stop"><b>✋ Stopp! Du bist noch nicht fertig.</b>Nur noch 2 kurze Schritte, dann zählt deine Arbeit.</div>
     <ol class="todo">
       <li><b>Schreib deinen Namen.</b>
         <input id="who" maxlength="40" placeholder="Vorname Nachname" aria-label="Dein Name" autocomplete="off"></li>
-      <li><b>Mach einen Screenshot von dieser Seite oder lade dein Ergebnis herunter.</b> Auf dem Screenshot müssen dein Name und dein Code zu sehen sein.
-        <div class="code" id="code">Erst Namen eintragen</div>
-        <button id="save" disabled>Ergebnis herunterladen</button></li>
-      <li><b>Gib den Screenshot oder die Datei ab</b>, so wie deine Lehrkraft es sagt. Zum Beispiel in IServ unter <b>Aufgaben</b>.</li>
+      <li><b>Mach einen Screenshot vom grünen Kasten</b> und gib ihn ab, so wie deine Lehrkraft es sagt (zum Beispiel IServ → Aufgaben).
+        <div class="shot">
+          <div class="who" id="codeName">Dein Name fehlt noch</div>
+          <div class="code" id="code">Erst Namen eintragen</div>
+          <table class="res" id="resTable"></table>
+        </div>
+        <p class="keys">Screenshot: Handy = Power + Lauter · iPad = Power + Lauter (oder Home) · Windows = Windows + Shift + S · Mac = ⌘ + Shift + 4</p>
+        <button class="ghost" id="save" disabled>Lieber als Datei herunterladen</button></li>
     </ol>
-    <p class="small">Beides klappt nicht? Schreib deinen Namen und deinen Code auf einen Zettel.</p>
-    <p class="small">Dein Name wird nirgendwo gespeichert oder verschickt. Er steht nur in deiner Datei.</p>
+    <p class="small">Kein Screenshot möglich? Schreib deinen Namen und deinen Code auf einen Zettel. Dein Name wird nirgendwo gespeichert oder verschickt.</p>
+    <div class="post" id="post"></div>
+    <div class="kartei" id="kartei"></div>
     <div class="sprint" id="sprintBox"></div>
     <div class="row"><button class="ghost" id="toMap">Zum Lektorat (Wiederholung)</button><button class="ghost" id="again">Ganz von vorne anfangen</button></div>
   </section>
@@ -441,11 +444,14 @@ const SPRINT = [
 const SPRINT_MAX_MISS = 3;
 
 /* ---------- Stations ---------- */
-const help = (title, rows) => `<div class="help"><b>💡 Denkhilfe:</b> ${title}<div class="legend">${rows}</div></div>`;
+const help = (title, rows) => `<div class="help"><b>${title}</b><div class="legend">${rows}</div></div>`;
+// Tip box: open on the first two tasks of stations 1-3 (fading), closed but always available later
+const tipBox = (inner, open) => `<details class="tip"${open ? ' open' : ''}><summary>💡 Tipp <span class="arr"><span class="show">anzeigen ▼</span><span class="hide">ausblenden ▲</span></span></summary>${inner}</details>`;
 const HELP = {
   gap: () => help('Frag dich nacheinander:', PK.map(p => `<div>${pchip(p)} ${PRIN[p].check}</div>`).join('')),
   dd: () => help('Ersatzprobe: Setze „dieses“ oder „welches“ ein.', `<div>Klingt der Satz noch richtig? → <b>das</b>. Klingt er falsch? → <b>dass</b>.</div>`),
-  gk: () => help('Suche nach einem Nomensignal:', `<div>${['ART','PRO','SUF'].map(r => '• ' + REASON[r].t).join('<br>')}</div>`)
+  gk: () => help('Suche nach einem Nomensignal:', `<div>${['ART','PRO','SUF'].map(r => '• ' + REASON[r].t).join('<br>')}</div><div style="margin-top:6px">Kein Nomensignal? Dann bleibt es meist klein: zum Beispiel <i>schnell laufen</i> (wie?) oder <i>der schöne Abend</i> (gehört zu „Abend“).</div>`),
+  hunt: () => help('Lies den Satz langsam, Wort für Wort.', PK.map(p => `<div>${pchip(p)} ${PRIN[p].check}</div>`).join(''))
 };
 const WORLDS = [
   {icon:'🧭', name:'Die 4 Prinzipien', goal:'Richtig schreiben und die Regel dahinter nennen',
@@ -641,7 +647,7 @@ function drawProgress(){
 function loadTask(){
   const t = tasks[idx]; cur = build(t); step = 0; slip = false; locked = false;
   $('tLabel').innerHTML = `${W.icon} ${W.name} · ` + (t.retry ? 'Nachholaufgabe' : `Aufgabe ${idx+1} von ${base}`);
-  $('tHelp').innerHTML = t.help && HELP[t.kind] ? HELP[t.kind]() : '';
+  $('tHelp').innerHTML = HELP[t.kind] ? tipBox(HELP[t.kind](), !!t.help) : '';
   if(cur.hunt){
     const h = cur.hunt, words = s => s.split(' ').filter(Boolean).map(x => `<span class="w" role="button" tabindex="0">${esc(x)}</span>`).join(' ');
     const suf = h.post.match(/^\S*/)[0], rest = h.post.slice(suf.length);
@@ -842,7 +848,7 @@ function makeCode(name, scores, redos, bonus, runId){
 let runId = 0;
 function updateCode(){
   const name = $('who').value, ok = normName(name).length >= 2;
-  $('save').disabled = !ok;
+  $('save').disabled = !ok; $('codeName').textContent = ok ? name.trim() : 'Dein Name fehlt noch';
   $('code').textContent = ok ? makeCode(name, state.map(s => s.score), state.map(s => s.redo), sprintDone.filter(Boolean).length, runId) : 'Erst Namen eintragen';
   $('resTable').innerHTML = WORLDS.map(Wd => `<tr><td>${Wd.icon} ${Wd.name}</td><td style="color:var(--ok)">✓ geschafft</td></tr>`).join('') +
     (sprintDone.some(Boolean) ? `<tr><td>🏆 Profi-Lektorat (Bonus)</td><td style="color:var(--ok)">${sprintDone.filter(Boolean).length} von 3</td></tr>` : '');
@@ -886,12 +892,6 @@ function saveResult(){
   document.body.appendChild(a); a.click(); a.remove();
 }
 
-/* 60-second explain timer */
-let timerId = null;
-$('timerBtn').onclick = () => {
-  clearInterval(timerId); let s = 60; $('timer').textContent = '60 s';
-  timerId = setInterval(() => { s--; $('timer').textContent = s > 0 ? s + ' s' : 'Zeit! Hast du alle 3 Fragen erklärt?'; if(s <= 0) clearInterval(timerId); }, 1000);
-};
 
 $('hGo').onclick = drawMap;
 $('stations').addEventListener('click', e => { const d = e.target.closest('.st'); if(!d || d.disabled) return; d.dataset.i === 'sprint' ? openSprint() : openWorld(+d.dataset.i); });
